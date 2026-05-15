@@ -184,6 +184,17 @@ func enableDax(ctx context.Context) error {
 
 		TXStreamID = res.Message
 		log.Info().Str("stream_id", TXStreamID).Msg("Enabled TX DAX stream")
+
+		// Ensure the radio's modulator sources from DAX, not the MIC input.
+		// This setting is persistent on the radio but is reverted to MIC by a
+		// factory reset; without it, TX keys but audio is dropped silently.
+		res, err = fc.SendAndWaitContext(ctx, "transmit set dax=1")
+		if err != nil {
+			return err
+		}
+		if res.Error != 0 {
+			return fmt.Errorf("transmit set dax=1 failed: code=%08X message=%s", res.Error, res.Message)
+		}
 	}
 	return nil
 }

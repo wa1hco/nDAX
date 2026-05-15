@@ -78,6 +78,14 @@ $ rigctl -m 2 -r localhost:4532 L RF .30
 
 You can also adjust receive and transmit audio levels on a per-slice basis using a mixer app like `pavucontrol` or the KDE or GNOME mixers.
 
+### TX audio routing
+
+On startup with `-tx` enabled (the default), nDAX issues `transmit set dax=1` so the radio's modulator
+sources from the DAX stream rather than the front-panel MIC. This setting is persistent on the radio
+but is reverted to MIC by a factory reset. Without it, TX keys but audio is dropped silently — often
+with a small ~3 kHz noise pedestal on the air from the open MIC input. nDAX restores the setting on
+every startup, so a factory reset doesn't permanently break TX audio.
+
 ### Using with WSJT-X
 
 To setup WSJT-X with nCAT and hamlib, use the following settings:
